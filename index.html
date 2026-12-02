@@ -184,7 +184,7 @@
   </div>
 </sc-if>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:480,&quot;height&quot;:920},&quot;showSlotCounts&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Display&quot;},&quot;expandBehavior&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;First shelf&quot;,&quot;All shelves&quot;,&quot;Collapsed&quot;],&quot;default&quot;:&quot;First shelf&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Display&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:480,&quot;height&quot;:920},&quot;showSlotCounts&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Display&quot;},&quot;expandBehavior&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;First shelf&quot;,&quot;All shelves&quot;,&quot;Collapsed&quot;],&quot;default&quot;:&quot;Collapsed&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Display&quot;}}">
 class Component extends DCLogic {
   // ═══════════════════════════════════════════════════════════════
   //  YOUR GAMES
@@ -619,7 +619,7 @@ class Component extends DCLogic {
 
   getOpen(){
     if(this.state.open) return this.state.open;
-    const b = this.props.expandBehavior || 'First shelf';
+    const b = this.props.expandBehavior || 'Collapsed';
     if(b==='All shelves') return {A:true,B:true,C:true};
     if(b==='Collapsed') return {A:false,B:false,C:false};
     return {A:true,B:false,C:false};
